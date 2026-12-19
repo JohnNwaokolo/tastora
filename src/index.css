@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    background-color: #191c27;
+  }
+}
+
+/* True rigid orbital turntable rotation locked to the yellow dotted circle */
+:root {
+  --orbit-r: 320px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --orbit-r: 495px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --orbit-r: 525px;
+  }
+}
+
+/* Forward (0 -> 1): wheel turns counter-clockwise (incoming from top-right, outgoing to bottom-right) */
+@keyframes orbitEnterCCW {
+  0% {
+    transform: rotate(102deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbitExitCCW {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-102deg);
+  }
+}
+
+/* Backward (1 -> 0): wheel turns clockwise (incoming from bottom-right, outgoing to top-right) */
+@keyframes orbitEnterCW {
+  0% {
+    transform: rotate(-102deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbitExitCW {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(102deg);
+  }
+}
+
+.orbit-plate {
+  transform-origin: calc(50% + var(--orbit-r)) 50%;
+  will-change: transform;
+}
+
+.orbit-enter-ccw {
+  animation: orbitEnterCCW 760ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+.orbit-exit-ccw {
+  animation: orbitExitCCW 760ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+.orbit-enter-cw {
+  animation: orbitEnterCW 760ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+.orbit-exit-cw {
+  animation: orbitExitCW 760ms cubic-bezier(0.42, 0, 0.22, 1) forwards;
+}
+
+/* Text swap transition matching the reference video's soft crossfade */
+@keyframes textFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-fade-in {
+  animation: textFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-in {
+  animation: modalIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle custom scrollbar for menu view */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141720;
+}
+::-webkit-scrollbar-thumb {
+  background: #363b4d;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f08d1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-enter-ccw,
+  .orbit-exit-ccw,
+  .orbit-enter-cw,
+  .orbit-exit-cw,
+  .text-fade-in,
+  .modal-in {
+    animation: none !important;
+  }
+}
